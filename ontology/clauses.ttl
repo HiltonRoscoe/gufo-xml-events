@@ -1,0 +1,183 @@
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#clauses> a owl:Ontology ;
+    dc:title "XML Events clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of XML Events, W3C Recommendation 14 October 2003. Numbers follow the recommendation. Extractor section ids are in ontology/extracted-manifest.txt. Not part of the reasoned ontology."@en .
+
+xmlevents:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlevents:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Conformance Requirements" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlevents:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Document Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-2 .
+
+xmlevents:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Host Language Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-2 .
+
+xmlevents:Clause-2-3 a cov:Clause ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "User Agent Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-2 .
+
+xmlevents:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "The XML Events Module" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlevents:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "The listener Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-3 .
+
+xmlevents:Clause-3-1-1 a cov:Clause ;
+    cov:clauseNumber "3.1.1" ;
+    cov:clauseTitle "Examples of listener Usage" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-3-1 .
+
+xmlevents:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Attaching Attributes Directly to the Observer Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-3 .
+
+xmlevents:Clause-3-2-1 a cov:Clause ;
+    cov:clauseNumber "3.2.1" ;
+    cov:clauseTitle "Examples of Using Attributes Attached to an Observer Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-3-2 .
+
+xmlevents:Clause-3-3 a cov:Clause ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Attaching Attributes Directly to the Handler Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-3 .
+
+xmlevents:Clause-3-3-1 a cov:Clause ;
+    cov:clauseNumber "3.3.1" ;
+    cov:clauseTitle "Examples of Using Attributes Attached to a Handler Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-3-3 .
+
+xmlevents:Clause-3-4 a cov:Clause ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Summary of Observer and Handler Attribute Defaulting" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-3 .
+
+xmlevents:Clause-3-5 a cov:Clause ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseTitle "Event Handlers" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-3 .
+
+xmlevents:Clause-3-6 a cov:Clause ;
+    cov:clauseNumber "3.6" ;
+    cov:clauseTitle "The Basic XML Events Profile" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-3 .
+
+xmlevents:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Naming Event Types" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlevents:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "DTD Implementation" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlevents:Clause-A-1 a cov:Clause ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Qualified Names Module" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-A .
+
+xmlevents:Clause-A-2 a cov:Clause ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "XML Events Module" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-A .
+
+xmlevents:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Schema Implementation" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlevents:Clause-B-1 a cov:Clause ;
+    cov:clauseNumber "B.1" ;
+    cov:clauseTitle "Attributes Module" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-B .
+
+xmlevents:Clause-B-2 a cov:Clause ;
+    cov:clauseNumber "B.2" ;
+    cov:clauseTitle "XML Events Module" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-B .
+
+xmlevents:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xmlevents:Clause-C-1 a cov:Clause ;
+    cov:clauseNumber "C.1" ;
+    cov:clauseTitle "Normative References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-C .
+
+xmlevents:Clause-C-2 a cov:Clause ;
+    cov:clauseNumber "C.2" ;
+    cov:clauseTitle "Other References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlevents:Clause-C .
+
+xmlevents:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Acknowledgments" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .

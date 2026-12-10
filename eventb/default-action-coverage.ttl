@@ -1,0 +1,74 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#default-action-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XML Events default-action Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xmlevents:EventB-action-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEventsDefaultAction.buc" ;
+    ebcov:rodinElement "DefaultActionKeyword" ;
+    ebcov:subject xmlevents:DefaultActionKeyword ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: https://hiltonroscoe.com/ns/gufo/xmlevents#DefaultActionKeyword; class: Transition; claim: the guard compares defaultActionCancel and defaultActionPerform. The set is copied because the guard needs those two individuals. No member is added or dropped."@en ;
+    rdfs:label "DefaultActionKeyword"@en .
+
+xmlevents:EventB-pending a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEventsDefaultAction.buc" ;
+    ebcov:rodinElement "Pending" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: idle or applied. Pending is machine state. It is not an OWL class."@en ;
+    rdfs:label "Pending"@en .
+
+xmlevents:EventB-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DefaultAction.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "keyword∈DefaultActionKeyword" ;
+    ebcov:guard "cancelable∈BOOL" ;
+    ebcov:guard "cancelable=TRUE" ;
+    ebcov:action "phase ≔ applied" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=idle and cancelable=TRUE, then phase ≔ applied. When the event is not cancelable the event does not fire, so the keyword is ignored."@en ;
+    rdfs:label "apply"@en .
+
+xmlevents:EventB-apply-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DefaultAction_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=applied⇔appliedFlag=TRUE. Gluing invariant. Applied is exactly a finished default-action step."@en ;
+    rdfs:label "glue"@en .
+
+xmlevents:EventB-apply-cancel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DefaultAction_flag.bum" ;
+    ebcov:rodinElement "apply_cancel" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "keyword=defaultActionCancel" ;
+    ebcov:guard "cancelable=TRUE" ;
+    ebcov:action "phase ≔ applied" ;
+    ebcov:action "appliedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: keyword=defaultActionCancel and cancelable=TRUE, then phase ≔ applied. Cancel cancels the default action."@en ;
+    rdfs:label "apply_cancel"@en .
+
+xmlevents:EventB-apply-perform a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DefaultAction_flag.bum" ;
+    ebcov:rodinElement "apply_perform" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "keyword=defaultActionPerform" ;
+    ebcov:guard "cancelable=TRUE" ;
+    ebcov:action "phase ≔ applied" ;
+    ebcov:action "appliedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: keyword=defaultActionPerform and cancelable=TRUE, then phase ≔ applied. Perform performs the default action."@en ;
+    rdfs:label "apply_perform"@en .

@@ -1,0 +1,68 @@
+machine ListenerActivation_flag /* Superposition. phase is retained. activatedFlag is the machine view of the listener having fired. The gluing invariant is phase = activated exactly when activatedFlag is TRUE. */
+
+refines ListenerActivation
+
+sees XmlEventsListenerActivation
+
+variables
+  phase /* Retained from ListenerActivation. */
+  activatedFlag /* The listener has fired. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Occurrence
+  @typing_flag activatedFlag∈BOOL
+  @glue phase=activated⇔activatedFlag=TRUE /* Gluing invariant. Activated is exactly a fired listener. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag activatedFlag ≔ FALSE
+  end
+
+  event activate_capture /* Capture activates only while dispatch is the capturing phase. */
+  refines activate
+  any listener listenerPhase dispatchNow
+  where
+  @grd_phase phase=idle
+  @grd_listener listener∈Listener
+  @grd_listenerPhase listenerPhase∈PhaseKeyword
+  @grd_capture listenerPhase=phaseCapture
+  @grd_dispatch dispatchNow∈Dispatch
+  @grd_atCapture dispatchNow=capture
+  then
+  @act_phase phase ≔ activated
+  @act_flag activatedFlag ≔ TRUE
+  end
+
+  event activate_target /* Default activates while dispatch is at the target. */
+  refines activate
+  any listener listenerPhase dispatchNow
+  where
+  @grd_phase phase=idle
+  @grd_listener listener∈Listener
+  @grd_listenerPhase listenerPhase∈PhaseKeyword
+  @grd_default listenerPhase=phaseDefault
+  @grd_dispatch dispatchNow∈Dispatch
+  @grd_atTarget dispatchNow=atTarget
+  then
+  @act_phase phase ≔ activated
+  @act_flag activatedFlag ≔ TRUE
+  end
+
+  event activate_bubble /* Default also activates while dispatch is bubbling. */
+  refines activate
+  any listener listenerPhase dispatchNow
+  where
+  @grd_phase phase=idle
+  @grd_listener listener∈Listener
+  @grd_listenerPhase listenerPhase∈PhaseKeyword
+  @grd_default listenerPhase=phaseDefault
+  @grd_dispatch dispatchNow∈Dispatch
+  @grd_bubble dispatchNow=bubble
+  then
+  @act_phase phase ≔ activated
+  @act_flag activatedFlag ≔ TRUE
+  end
+
+end

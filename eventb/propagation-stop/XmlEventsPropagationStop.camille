@@ -1,0 +1,20 @@
+context XmlEventsPropagationStop /* Dispatch phases for xmlevents:ListenerActivation when propagate is stop or continue. PropagateKeyword is the two propagate individuals and no other. Dispatch is machine state. */
+
+sets
+  PropagateKeyword /* stop and continue. */
+  Dispatch /* running, capture, atTarget, bubble, or stopped. Not an OWL class. */
+
+constants
+  propagateStop
+  propagateContinue
+  running
+  capture
+  atTarget
+  bubble
+  stopped
+
+axioms
+  @propagate partition(PropagateKeyword,{propagateStop},{propagateContinue}) /* The two propagate individuals, and no other. */
+  @dispatch partition(Dispatch,{running},{capture},{atTarget},{bubble},{stopped}) /* The dispatch phases, including stopped. */
+
+end

@@ -1,0 +1,17 @@
+context XmlEventsDefaultAction /* Default-action keywords for xmlevents:ListenerActivation. DefaultActionKeyword is the two individuals and no other. Pending is machine state. */
+
+sets
+  DefaultActionKeyword /* cancel and perform. */
+  Pending /* idle or applied. Not an OWL class. */
+
+constants
+  defaultActionCancel
+  defaultActionPerform
+  idle
+  applied
+
+axioms
+  @defaultAction partition(DefaultActionKeyword,{defaultActionCancel},{defaultActionPerform}) /* The two default-action individuals, and no other. */
+  @pending partition(Pending,{idle},{applied}) /* Idle and applied are distinct and exhaust Pending. */
+
+end

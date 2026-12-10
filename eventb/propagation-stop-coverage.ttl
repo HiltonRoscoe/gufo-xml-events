@@ -1,0 +1,107 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#propagation-stop-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XML Events propagation-stop Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xmlevents:EventB-propagate-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEventsPropagationStop.buc" ;
+    ebcov:rodinElement "PropagateKeyword" ;
+    ebcov:subject xmlevents:PropagateKeyword ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: https://hiltonroscoe.com/ns/gufo/xmlevents#PropagateKeyword; class: Transition; claim: the guard compares propagateStop and propagateContinue. The set is copied because the guard needs those two individuals. No member is added or dropped."@en ;
+    rdfs:label "PropagateKeyword"@en .
+
+xmlevents:EventB-stop-dispatch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEventsPropagationStop.buc" ;
+    ebcov:rodinElement "Dispatch" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: running, capture, atTarget, bubble, or stopped. Dispatch is machine state. It is not an OWL class."@en ;
+    rdfs:label "Dispatch"@en .
+
+xmlevents:EventB-stop a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "PropagationStop.bum" ;
+    ebcov:rodinElement "stop" ;
+    ebcov:guard "phase∈Dispatch" ;
+    ebcov:guard "keyword∈PropagateKeyword" ;
+    ebcov:guard "keyword=propagateStop" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: keyword=propagateStop, then phase ≔ stopped. Stop ends the path after the listeners at the current node. This after-state is stopped, which is not the activated after-state of the activation machine."@en ;
+    rdfs:label "stop"@en .
+
+xmlevents:EventB-proceed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "PropagationStop.bum" ;
+    ebcov:rodinElement "proceed" ;
+    ebcov:guard "phase∈Dispatch" ;
+    ebcov:guard "keyword∈PropagateKeyword" ;
+    ebcov:guard "keyword=propagateContinue" ;
+    ebcov:action "phase ≔ phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: keyword=propagateContinue, then phase ≔ phase. Continue leaves the dispatch phase unchanged."@en ;
+    rdfs:label "proceed"@en .
+
+xmlevents:EventB-stop-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PropagationStop_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=stopped⇔stoppedFlag=TRUE. Gluing invariant. Stopped is exactly a stopped path."@en ;
+    rdfs:label "glue"@en .
+
+xmlevents:EventB-stop-capture a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PropagationStop_flag.bum" ;
+    ebcov:rodinElement "stop_capture" ;
+    ebcov:refines "stop" ;
+    ebcov:guard "phase=capture" ;
+    ebcov:guard "keyword=propagateStop" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "stoppedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=capture and keyword=propagateStop, then phase ≔ stopped. Stop during capture."@en ;
+    rdfs:label "stop_capture"@en .
+
+xmlevents:EventB-stop-target a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PropagationStop_flag.bum" ;
+    ebcov:rodinElement "stop_target" ;
+    ebcov:refines "stop" ;
+    ebcov:guard "phase=atTarget" ;
+    ebcov:guard "keyword=propagateStop" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "stoppedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=atTarget and keyword=propagateStop, then phase ≔ stopped. Stop at the target."@en ;
+    rdfs:label "stop_target"@en .
+
+xmlevents:EventB-stop-bubble a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PropagationStop_flag.bum" ;
+    ebcov:rodinElement "stop_bubble" ;
+    ebcov:refines "stop" ;
+    ebcov:guard "phase=bubble" ;
+    ebcov:guard "keyword=propagateStop" ;
+    ebcov:action "phase ≔ stopped" ;
+    ebcov:action "stoppedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=bubble and keyword=propagateStop, then phase ≔ stopped. Stop during bubbling."@en ;
+    rdfs:label "stop_bubble"@en .
+
+xmlevents:EventB-proceed-keep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PropagationStop_flag.bum" ;
+    ebcov:rodinElement "proceed_keep" ;
+    ebcov:refines "proceed" ;
+    ebcov:guard "keyword=propagateContinue" ;
+    ebcov:action "phase ≔ phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: keyword=propagateContinue, then phase ≔ phase. The flag stays false while the phase is not stopped."@en ;
+    rdfs:label "proceed_keep"@en .

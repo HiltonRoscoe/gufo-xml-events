@@ -1,0 +1,55 @@
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#events-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlevents#events> ;
+    dc:title "XML Events examples"@en ;
+    rdfs:comment "One listener element, the registration it spells, and one activation. The element is not the registration. The handler is a different element. No schema datatype is declared."@en .
+
+xmlevents:recommendation a xmlevents:XmlEventsRecommendation ;
+    rdfs:label "XML Events, 14 October 2003"@en ;
+    markup:defines xmlevents:language .
+
+xmlevents:language a xmlevents:XmlEventsLanguage ;
+    rdfs:label "XML Events language"@en .
+
+xmlevents:namespaceName a xmlevents:XmlEventsNamespace ;
+    rdfs:label "http://www.w3.org/2001/xml-events"@en .
+
+xmlevents:sampleDocument a xmlevents:EventsDocument ;
+    rdfs:label "sample events document"@en .
+
+xmlevents:sampleElement a xmlevents:ListenerElement ;
+    rdfs:label "sample listener element"@en ;
+    xmlevents:spells xmlevents:sampleRegistration .
+
+xmlevents:sampleObserver a xmlevents:ParticipantElement , xmlevents:Observer ;
+    rdfs:label "sample observer"@en .
+
+xmlevents:sampleHandler a xmlevents:HandlerElement ;
+    rdfs:label "sample handler element"@en .
+
+xmlevents:sampleRegistration a xmlevents:ListenerRegistration ;
+    rdfs:label "sample listener registration"@en ;
+    gufo:mediates xmlevents:sampleObserver , xmlevents:sampleHandler ;
+    xmlevents:hasObserver xmlevents:sampleObserver ;
+    xmlevents:hasHandler xmlevents:sampleHandler ;
+    xmlevents:eventTypeName "activate" ;
+    xmlevents:hasPhase xmlevents:phaseDefault ;
+    xmlevents:hasPropagate xmlevents:propagateContinue ;
+    xmlevents:hasDefaultAction xmlevents:defaultActionPerform .
+
+xmlevents:sampleEventAttribute a xmlevents:EventAttribute ;
+    rdfs:label "event attribute of the sample listener"@en ;
+    gufo:inheresIn xmlevents:sampleElement .
+
+xmlevents:sampleActivation a xmlevents:ListenerActivation ;
+    rdfs:label "sample listener activation"@en .
+
+xmlevents:sampleElement gufo:participatedIn xmlevents:sampleActivation .
+xmlevents:sampleObserver gufo:participatedIn xmlevents:sampleActivation .
+xmlevents:sampleHandler gufo:participatedIn xmlevents:sampleActivation .

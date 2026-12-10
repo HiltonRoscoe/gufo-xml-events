@@ -1,0 +1,38 @@
+FILE references/REC-xml-events-20031014.html
+SECTIONS
+xml-events		 XML Events 
+an-events-syntax-for-xml	xml-events	 An Events Syntax for XML 
+w3c-recommendation-14-october-2003	xml-events	 W3C Recommendation 14 October 2003 
+abstract	xml-events	 Abstract 
+status-of-this-document	xml-events	 Status of This Document 
+contents		 Contents 
+1-introduction		 1.Introduction 
+event-flow-desc		 2.Conformance Requirements 
+2-1-document-conformance	event-flow-desc	 2.1.Document Conformance 
+2-2-host-language-conformance	event-flow-desc	 2.2.Host Language Conformance 
+2-3-user-agent-conformance	event-flow-desc	 2.3.User Agent Conformance 
+3-the-xml-events-module		 3.The XML Events Module 
+3-1-the-listener-element	3-the-xml-events-module	 3.1.The listener Element 
+attr-listener-id	3-1-the-listener-element	 3.1.1.Examples of listener Usage 
+embargo	3-the-xml-events-module	 3.2.Attaching Attributes Directly to the Observer Element 
+3-2-1-examples-of-using-attributes-attached-to-an-observer-element	embargo	 3.2.1. Examples of Using Attributes Attached to an Observer Element 
+3-3-attaching-attributes-directly-to-the-handler-element	3-the-xml-events-module	 3.3.Attaching Attributes Directly to the Handler Element 
+3-3-1-examples-of-using-attributes-attached-to-a-handler-element	3-3-attaching-attributes-directly-to-the-handler-element	 3.3.1. Examples of Using Attributes Attached to a Handler Element 
+root	3-the-xml-events-module	 3.4.Summary of Observer and Handler Attribute Defaulting 
+3-5-event-handlers	3-the-xml-events-module	 3.5.Event Handlers 
+3-6-the-basic-xml-events-profile	3-the-xml-events-module	 3.6.The Basic XML Events Profile 
+4-naming-event-types		 4.Naming Event Types 
+a-dtd-implementation		 A.DTD Implementation 
+a-1-qualified-names-module	a-dtd-implementation	 A.1.Qualified Names Module 
+a-2-xml-events-module	a-dtd-implementation	 A.2.XML Events Module 
+b-schema-implementation		 B.Schema Implementation 
+b-1-attributes-module	b-schema-implementation	 B.1.Attributes Module 
+b-2-xml-events-module	b-schema-implementation	 B.2.XML Events Module 
+a_smodule_element_listener		 C.References 
+c-1-normative-references	a_smodule_element_listener	 C.1.Normative References 
+ref_XMLNAMES	a_smodule_element_listener	 C.2.Other References 
+ref_XHTMLSCHEMAMOD		 D.Acknowledgments 
+PRODUCTIONS
+PROVISIONS
+event-flow-desc	MUST	The keywords "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [ RFC2119 ].
+a-2-xml-events-module	REQUIRED	--> <!-- XML Events defines the listener element and its attributes --> <!ENTITY % xml-events.listener.content "EMPTY" > <!ELEMENT %xml-events.listener.qname; %xml-events.listener.content;> <!ATTLIST %xml-events.listener.qname; id ID #IMPLIED event NMTOKEN #REQUIRED observer IDREF #IMPLIED target IDREF #IMPLIED handler %anyURI.datatype; #IMPLIED phase (capture|default) #IMPLIED propagate (stop|continue) #IMPLIED defaultAction (cancel|perform) #IMPLIED > <!-- end of xml-events-1.mod -->

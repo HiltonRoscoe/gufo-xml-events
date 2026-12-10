@@ -1,0 +1,401 @@
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows are in the spine comment and in docs/clause-map.md.
+# This module imports the spine only. It does not import DOM, XML,
+# Namespaces, or a schema ontology. It does not declare a URI class,
+# a schema datatype, or a DOM interface.
+# A binding element spells a registration and is not the registration.
+# Activation is an event. The phase keywords are an enumeration.
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#events> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlevents#> ;
+    rdfs:label "XML Events constructs"@en ;
+    rdfs:comment """
+        Phase 2. Particular, then stereotype, for every class in this module.
+        XmlEventsLanguage, XmlEventsNamespace, and the three keyword classes:
+        abstract individual, then gufo:AbstractIndividualType.
+        The conformance classes and BasicProfile: abstract individual, then
+        gufo:AbstractIndividualType, under markup:Constraint.
+        XmlEventsRecommendation: object, then gufo:SubKind.
+        EventsDocument, ListenerElement, HostCarrierElement, and
+        ParticipantElement: object, then gufo:Kind, under gufo:FunctionalComplex.
+        BindingElement and Handler: object, then gufo:Category.
+        ExternalHandler: object, then gufo:Kind, directly under gufo:Object,
+        because no finer gUFO class applies.
+        Observer, TargetElement, and HandlerElement: object, then gufo:Role
+        or gufo:SubKind, under ParticipantElement.
+        ListenerAttribute and its attribute classes: intrinsic mode, then
+        gufo:Kind or gufo:SubKind, under gufo:IntrinsicMode.
+        ListenerRegistration: relator, then gufo:Kind.
+        ListenerActivation: event, then gufo:EventType.
+        No class in this module is a quality.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language, namespace, publication, conformance.
+# ---------------------------------------------------------------------------
+
+xmlevents:XmlEventsLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XML Events language"@en ;
+    skos:definition "The rule-set that recognizes listener bindings, their attributes, and the registrations those bindings spell."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation that states the rules is an object. This class is the rule-set."@en .
+
+xmlevents:XmlEventsRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XML Events recommendation"@en ;
+    skos:definition "The W3C Recommendation of 14 October 2003 that states the XML Events rule-set."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The kind is markup:NormativePublication."@en .
+
+xmlevents:XmlEventsNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XML Events namespace"@en ;
+    skos:definition "The namespace whose local names are the listener element and the listener attributes. The namespace name is the characters http://www.w3.org/2001/xml-events."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This class is not a URI. The cited Namespaces edition is 14 January 1999, not the modeled Third Edition of 8 December 2009, so this class is not a subclass of the namespace class. ontology/alignment.ttl states markup:alignsWith."@en .
+
+xmlevents:EventsDocumentConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "events document conformance"@en ;
+    skos:definition "The constraint a host-language document meets when it uses only the mandatory facilities of this recommendation and of its host language, and declares the XML Events namespace."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. XML Events is not a stand-alone document type."@en .
+
+xmlevents:HostLanguageConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "host language conformance"@en ;
+    skos:definition "The constraint a host language meets when it includes the facilities of this recommendation and includes the listener element and attributes in its content model."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xmlevents:UserAgentConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "user agent conformance"@en ;
+    skos:definition "The constraint a user agent meets when it supports the features this recommendation requires."@en ;
+    cov:clauseNumber "2.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xmlevents:BasicProfile a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "basic XML Events profile"@en ;
+    skos:definition "The constraint a processor may adopt to limit listener bindings for a small device. External handlers and bindings that occur after the observer's end tag are optional under this profile, and neither limit is a cardinality."@en ;
+    cov:clauseNumber "3.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The two restrictions are permitted, not required. They are not a maximum on xmlevents:ListenerRegistration."@en .
+
+# ---------------------------------------------------------------------------
+# Documents and elements. The element spells the relator and is not it.
+# ---------------------------------------------------------------------------
+
+xmlevents:EventsDocument a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "events document"@en ;
+    skos:definition "A host-language document that uses the XML Events module and declares the XML Events namespace."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The kind is gufo:FunctionalComplex. The cited XML edition is the Second Edition of 6 October 2000, not the Fifth Edition of 26 November 2008, so this class is not a subclass of the XML document class. ontology/alignment.ttl states markup:alignsWith."@en .
+
+xmlevents:BindingElement a owl:Class , gufo:Category ;
+    rdfs:subClassOf gufo:FunctionalComplex ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlevents:spells ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass xmlevents:ListenerRegistration ] ;
+    rdfs:label "binding element"@en ;
+    skos:definition "An element that spells one listener registration. The element is the listener element or a host element that carries the listener attributes."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Category. The kinds are xmlevents:ListenerElement and xmlevents:HostCarrierElement. The category supplies no identity of its own."@en .
+
+xmlevents:ListenerElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex , xmlevents:BindingElement ;
+    rdfs:label "listener element"@en ;
+    skos:definition "The empty listener element. It spells one registration and is not that registration."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The kind is gufo:FunctionalComplex. Emptiness is a grammar of child elements, not a cardinality of parts. The element is not a subclass of the XML element class."@en .
+
+xmlevents:HostCarrierElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex , xmlevents:BindingElement ;
+    owl:disjointWith xmlevents:ListenerElement ;
+    rdfs:label "host carrier element"@en ;
+    skos:definition "A host-language element that carries the listener attributes other than id. It spells one registration."@en ;
+    cov:clauseNumber "3.2" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The kind is gufo:FunctionalComplex. It is not the listener element. The cited XML edition is not the modeled Fifth Edition, so this class is not a subclass of the XML element class."@en .
+
+xmlevents:ParticipantElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "participant element"@en ;
+    skos:definition "An element that can be identified as an observer, a target, or a handler of a registration."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The kind is gufo:FunctionalComplex. Observer and target are roles of this kind. The same element may play both roles."@en .
+
+xmlevents:Observer a owl:Class , gufo:Role ;
+    rdfs:subClassOf xmlevents:ParticipantElement ;
+    rdfs:label "observer"@en ;
+    skos:definition "The element with which a listener registration is registered. A handler on this element is activated when the event passes through it."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role. The kind is xmlevents:ParticipantElement. The role is not the registration."@en .
+
+xmlevents:TargetElement a owl:Class , gufo:Role ;
+    rdfs:subClassOf xmlevents:ParticipantElement ;
+    rdfs:label "target element"@en ;
+    skos:definition "The element at which the event occurs. When a registration names a target, only an event aimed at that element is processed."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role. The kind is xmlevents:ParticipantElement. The target may be the observer. The two roles are not disjoint."@en .
+
+xmlevents:Handler a owl:Class , gufo:Category ;
+    rdfs:label "handler"@en ;
+    skos:definition "A resource that defines the action performed when a listener is activated. The resource may be an element or a resource outside the element kinds."@en ;
+    cov:clauseNumber "3.3" ;
+    rdfs:comment "Particular: object, from the kinds that specialize this category. Stereotype: gufo:Category. No single handler method is required."@en .
+
+xmlevents:HandlerElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlevents:ParticipantElement , xmlevents:Handler ;
+    rdfs:label "handler element"@en ;
+    skos:definition "An element that defines the action for a registration. The element is not the registration and not the activation."@en ;
+    cov:clauseNumber "3.3" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The kind is xmlevents:ParticipantElement."@en .
+
+xmlevents:ExternalHandler a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object , xmlevents:Handler ;
+    owl:disjointWith xmlevents:HandlerElement , xmlevents:ListenerElement , xmlevents:HostCarrierElement , xmlevents:ParticipantElement ;
+    rdfs:label "external handler"@en ;
+    skos:definition "A handler resource that is not an element of the document. The basic profile does not require a processor to read one."@en ;
+    cov:clauseNumber "3.5" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: a handler may be a script, a document fragment, or a service, so it is not always a functional complex, a collection, or a quantity."@en .
+
+# ---------------------------------------------------------------------------
+# Attributes. Each is a mode of a binding element. id is not global.
+# ---------------------------------------------------------------------------
+
+xmlevents:ListenerAttribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "listener attribute"@en ;
+    skos:definition "An attribute of a listener binding. The attribute is a mode of the binding element and is not the registration."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The cited XML edition is not the modeled Fifth Edition, so this class is not a subclass of the XML attribute class. ontology/alignment.ttl states markup:alignsWith."@en .
+
+xmlevents:EventAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlevents:ListenerAttribute ;
+    rdfs:label "event attribute"@en ;
+    skos:definition "The attribute that names the event type for which the listener is registered."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. The kind is xmlevents:ListenerAttribute. The value is xmlevents:eventTypeName on the registration, an xsd:string, not a schema NMTOKEN class."@en .
+
+xmlevents:ObserverAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlevents:ListenerAttribute ;
+    rdfs:label "observer attribute"@en ;
+    skos:definition "The attribute that identifies the observer element. When the attribute is omitted, the observer is supplied by the defaulting table."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. Omission is a procedure over a missing token. The registration still has exactly one observer."@en .
+
+xmlevents:TargetAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlevents:ListenerAttribute ;
+    rdfs:label "target attribute"@en ;
+    skos:definition "The optional attribute that identifies the target element. Only an event aimed at that element is processed when the attribute is present."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. The registration has at most one target."@en .
+
+xmlevents:HandlerAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlevents:ListenerAttribute ;
+    rdfs:label "handler attribute"@en ;
+    skos:definition "The attribute that identifies the handler resource by a URI reference. When the attribute is omitted, the handler is the element that carries the other attributes."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. The lexical space of the reference is the 2 May 2001 anyURI datatype, which this module does not declare. The registration has exactly one handler."@en .
+
+xmlevents:PhaseAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlevents:ListenerAttribute ;
+    rdfs:label "phase attribute"@en ;
+    skos:definition "The attribute that selects the dispatch phase in which the listener is activated. The values are capture and default."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. The selected value is one xmlevents:PhaseKeyword. The default token is default."@en .
+
+xmlevents:PropagateAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlevents:ListenerAttribute ;
+    rdfs:label "propagate attribute"@en ;
+    skos:definition "The attribute that selects whether the event continues along its path after the listeners at the current node are processed. The values are stop and continue."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. The selected value is one xmlevents:PropagateKeyword. The default token is continue."@en .
+
+xmlevents:DefaultActionAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlevents:ListenerAttribute ;
+    rdfs:label "defaultAction attribute"@en ;
+    skos:definition "The attribute that selects whether the event's default action is cancelled or performed after the listeners are processed. The values are cancel and perform."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. The selected value is one xmlevents:DefaultActionKeyword. The attribute is ignored when the event is not cancelable. The default token is perform."@en .
+
+xmlevents:IdAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlevents:ListenerAttribute ,
+        [ a owl:Restriction ;
+          owl:onProperty gufo:inheresIn ;
+          owl:allValuesFrom xmlevents:ListenerElement ] ;
+    rdfs:label "id attribute"@en ;
+    skos:definition "The optional document-unique identifier of a listener element. It is not a global attribute."@en ;
+    cov:clauseNumber "3.2" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. It inheres only in a listener element. The other listener attributes may be attached to a host element."@en .
+
+# ---------------------------------------------------------------------------
+# The registration is a relator. Activation is an event.
+# ---------------------------------------------------------------------------
+
+xmlevents:spells a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xmlevents:BindingElement ;
+    rdfs:range xmlevents:ListenerRegistration ;
+    rdfs:label "spells"@en ;
+    skos:definition "Relates a binding element to the one registration it declares. The element is not the registration."@en ;
+    cov:clauseNumber "3.1" .
+
+xmlevents:hasObserver a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:mediates ;
+    rdfs:domain xmlevents:ListenerRegistration ;
+    rdfs:range xmlevents:Observer ;
+    rdfs:label "has observer"@en ;
+    skos:definition "Relates a registration to its one observer."@en ;
+    cov:clauseNumber "3.1" .
+
+xmlevents:hasHandler a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:mediates ;
+    rdfs:domain xmlevents:ListenerRegistration ;
+    rdfs:range xmlevents:Handler ;
+    rdfs:label "has handler"@en ;
+    skos:definition "Relates a registration to its one handler."@en ;
+    cov:clauseNumber "3.1" .
+
+xmlevents:hasTarget a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:mediates ;
+    rdfs:domain xmlevents:ListenerRegistration ;
+    rdfs:range xmlevents:TargetElement ;
+    rdfs:label "has target"@en ;
+    skos:definition "Relates a registration to its target, when a target is named."@en ;
+    cov:clauseNumber "3.1" .
+
+xmlevents:eventTypeName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xmlevents:ListenerRegistration ;
+    rdfs:range xsd:string ;
+    rdfs:label "event type name"@en ;
+    skos:definition "The name of the event type for which the listener is registered. One registration has one name."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "The value is a string. This property is not a schema datatype and not a quality."@en .
+
+xmlevents:hasPhase a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xmlevents:ListenerRegistration ;
+    rdfs:range xmlevents:PhaseKeyword ;
+    rdfs:label "has phase"@en ;
+    skos:definition "Relates a registration to the one phase keyword that selects when the listener is activated."@en ;
+    cov:clauseNumber "3.1" .
+
+xmlevents:hasPropagate a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xmlevents:ListenerRegistration ;
+    rdfs:range xmlevents:PropagateKeyword ;
+    rdfs:label "has propagate"@en ;
+    skos:definition "Relates a registration to the one propagate keyword."@en ;
+    cov:clauseNumber "3.1" .
+
+xmlevents:hasDefaultAction a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xmlevents:ListenerRegistration ;
+    rdfs:range xmlevents:DefaultActionKeyword ;
+    rdfs:label "has default action"@en ;
+    skos:definition "Relates a registration to the one default-action keyword."@en ;
+    cov:clauseNumber "3.1" .
+
+xmlevents:ListenerRegistration a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlevents:hasObserver ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass xmlevents:Observer ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlevents:hasHandler ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass xmlevents:Handler ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlevents:hasTarget ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass xmlevents:TargetElement ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlevents:eventTypeName ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:string ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlevents:hasPhase ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass xmlevents:PhaseKeyword ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlevents:hasPropagate ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass xmlevents:PropagateKeyword ] ,
+        [ a owl:Restriction ;
+          owl:onProperty xmlevents:hasDefaultAction ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass xmlevents:DefaultActionKeyword ] ;
+    owl:disjointWith xmlevents:ListenerElement , xmlevents:HostCarrierElement , xmlevents:ListenerActivation ;
+    rdfs:label "listener registration"@en ;
+    skos:definition "A binding of one handler to one event type on one observer. The binding element spells the registration and is not it."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. It mediates the observer and the handler. The phase, propagate, and default-action values are the keywords after defaulting. The omission procedure is not a cardinality. This owner axiom is false: a DOM EventListener is an interface object. ontology/alignment.ttl states markup:alignsWith."@en .
+
+xmlevents:PhaseKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xmlevents:phaseCapture xmlevents:phaseDefault ) ] ;
+    rdfs:label "phase keyword"@en ;
+    skos:definition "The closed pair of phase tokens. Capture activates the listener during the capturing phase. Default activates it during the bubbling phase or the target phase."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The two individuals and no others. Not every event bubbles."@en .
+
+xmlevents:phaseCapture a xmlevents:PhaseKeyword ;
+    rdfs:label "capture"@en .
+
+xmlevents:phaseDefault a xmlevents:PhaseKeyword ;
+    rdfs:label "default"@en .
+
+xmlevents:PropagateKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xmlevents:propagateStop xmlevents:propagateContinue ) ] ;
+    rdfs:label "propagate keyword"@en ;
+    skos:definition "The closed pair of propagate tokens. Stop ends the path after the listeners at the current node. Continue leaves the path able to proceed."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The two individuals and no others."@en .
+
+xmlevents:propagateStop a xmlevents:PropagateKeyword ;
+    rdfs:label "stop"@en .
+
+xmlevents:propagateContinue a xmlevents:PropagateKeyword ;
+    rdfs:label "continue"@en .
+
+xmlevents:DefaultActionKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xmlevents:defaultActionCancel xmlevents:defaultActionPerform ) ] ;
+    rdfs:label "default-action keyword"@en ;
+    skos:definition "The closed pair of default-action tokens. Cancel cancels the default action when the event is cancelable. Perform performs that action unless something else cancels it."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The two individuals and no others. The keyword is ignored when the event is not cancelable."@en .
+
+xmlevents:defaultActionCancel a xmlevents:DefaultActionKeyword ;
+    rdfs:label "cancel"@en .
+
+xmlevents:defaultActionPerform a xmlevents:DefaultActionKeyword ;
+    rdfs:label "perform"@en .
+
+[ a owl:AllDifferent ;
+  owl:distinctMembers (
+    xmlevents:phaseCapture xmlevents:phaseDefault
+    xmlevents:propagateStop xmlevents:propagateContinue
+    xmlevents:defaultActionCancel xmlevents:defaultActionPerform
+  ) ] .
+
+xmlevents:ListenerActivation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xmlevents:ListenerElement , xmlevents:ListenerRegistration , xmlevents:HostCarrierElement ;
+    rdfs:label "listener activation"@en ;
+    skos:definition "An event in which a registered listener is activated because the dispatch phase matches the listener's phase keyword."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. Capture matches the capturing phase. Default matches the bubbling phase or the target phase. Stopping propagation and applying the default action are later states of this event, not further classes. This owner axiom is false: DOM event dispatch routes an event object. ontology/alignment.ttl states markup:alignsWith."@en .

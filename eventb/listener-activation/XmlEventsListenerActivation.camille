@@ -1,0 +1,24 @@
+context XmlEventsListenerActivation /* Carriers for one listener activation. Listener is xmlevents:ListenerRegistration. PhaseKeyword is the two phase individuals and no other. Occurrence and Dispatch are machine state and are not gUFO classes. The events module does not import this file. */
+
+sets
+  Listener /* Individuals of xmlevents:ListenerRegistration. The registration stays distinct from the listener element and from xmlevents:ListenerActivation. */
+  PhaseKeyword /* capture and default. */
+  Occurrence /* idle or activated. Not an OWL class. */
+  Dispatch /* waiting, capture, atTarget, or bubble. Not an OWL class. */
+
+constants
+  phaseCapture
+  phaseDefault
+  idle
+  activated
+  waiting
+  capture
+  atTarget
+  bubble
+
+axioms
+  @phaseKeywords partition(PhaseKeyword,{phaseCapture},{phaseDefault}) /* The two phase individuals, and no other. */
+  @occurrence partition(Occurrence,{idle},{activated}) /* Idle and activated are distinct and exhaust Occurrence. */
+  @dispatch partition(Dispatch,{waiting},{capture},{atTarget},{bubble}) /* The dispatch phases a phase guard names. stopped is not in this set. */
+
+end

@@ -1,0 +1,162 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#listener-activation-eventb-coverage> a owl:Ontology ;
+    rdfs:label "XML Events listener-activation Event-B coverage"@en ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+
+xmlevents:EventB-listener-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEventsListenerActivation.buc" ;
+    ebcov:rodinElement "Listener" ;
+    ebcov:subject xmlevents:ListenerRegistration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerRegistration; class: Transition; claim: the registration is the carrier the activation guard quantifies. The set is xmlevents:ListenerRegistration. It stays disjoint from the listener element and from the activation."@en ;
+    rdfs:label "Listener"@en .
+
+xmlevents:EventB-phase-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEventsListenerActivation.buc" ;
+    ebcov:rodinElement "PhaseKeyword" ;
+    ebcov:subject xmlevents:PhaseKeyword ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: https://hiltonroscoe.com/ns/gufo/xmlevents#PhaseKeyword; class: Transition; claim: the guard compares phaseCapture and phaseDefault. The set is copied because the guard needs those two individuals. No member is added or dropped. The enumeration itself stays the left-in-owl row."@en ;
+    rdfs:label "PhaseKeyword"@en .
+
+xmlevents:EventB-occurrence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEventsListenerActivation.buc" ;
+    ebcov:rodinElement "Occurrence" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: idle or activated. Occurrence is machine state. It is not an OWL class and not a phase keyword."@en ;
+    rdfs:label "Occurrence"@en .
+
+xmlevents:EventB-dispatch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlEventsListenerActivation.buc" ;
+    ebcov:rodinElement "Dispatch" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: waiting, capture, atTarget, or bubble. Dispatch is machine state. It is not an OWL class."@en ;
+    rdfs:label "Dispatch"@en .
+
+xmlevents:EventB-activate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ListenerActivation.bum" ;
+    ebcov:rodinElement "activate" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "listener∈Listener" ;
+    ebcov:guard "listenerPhase∈PhaseKeyword" ;
+    ebcov:guard "dispatchNow∈Dispatch" ;
+    ebcov:action "phase ≔ activated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=idle and the phase keyword is one of the two individuals, then phase ≔ activated. The concrete events add the capture, target, and bubble matches."@en ;
+    rdfs:label "activate"@en .
+
+xmlevents:EventB-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ListenerActivation.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase moves from idle to activated. The variable is the occurrence of one activation."@en ;
+    rdfs:label "phase"@en .
+
+xmlevents:EventB-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ListenerActivation_flag.bum" ;
+    ebcov:rodinElement "activatedFlag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: activatedFlag is the machine view of a fired listener. The flag is not a new OWL class."@en ;
+    rdfs:label "activatedFlag"@en .
+
+xmlevents:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ListenerActivation_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=activated⇔activatedFlag=TRUE. Gluing invariant. Activated is exactly a fired listener."@en ;
+    rdfs:label "glue"@en .
+
+xmlevents:EventB-activate-capture a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ListenerActivation_flag.bum" ;
+    ebcov:rodinElement "activate_capture" ;
+    ebcov:refines "activate" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "listenerPhase=phaseCapture" ;
+    ebcov:guard "dispatchNow=capture" ;
+    ebcov:action "phase ≔ activated" ;
+    ebcov:action "activatedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=idle, listenerPhase=phaseCapture, and dispatchNow=capture, then phase ≔ activated. Capture activates during the capturing phase."@en ;
+    rdfs:label "activate_capture"@en .
+
+xmlevents:EventB-activate-target a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ListenerActivation_flag.bum" ;
+    ebcov:rodinElement "activate_target" ;
+    ebcov:refines "activate" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "listenerPhase=phaseDefault" ;
+    ebcov:guard "dispatchNow=atTarget" ;
+    ebcov:action "phase ≔ activated" ;
+    ebcov:action "activatedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=idle, listenerPhase=phaseDefault, and dispatchNow=atTarget, then phase ≔ activated. Default activates at the target."@en ;
+    rdfs:label "activate_target"@en .
+
+xmlevents:EventB-activate-bubble a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ListenerActivation_flag.bum" ;
+    ebcov:rodinElement "activate_bubble" ;
+    ebcov:refines "activate" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "listenerPhase=phaseDefault" ;
+    ebcov:guard "dispatchNow=bubble" ;
+    ebcov:action "phase ≔ activated" ;
+    ebcov:action "activatedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerActivation; carrier: none; class: Transition; claim: phase=idle, listenerPhase=phaseDefault, and dispatchNow=bubble, then phase ≔ activated. Default activates during bubbling. Not every event bubbles."@en ;
+    rdfs:label "activate_bubble"@en .
+
+xmlevents:EventB-owl-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlevents:PhaseKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlevents#PhaseKeyword; class: Classification; claim: enumeration. phaseCapture and phaseDefault, and no other. The pair is the OWL oneOf."@en ;
+    rdfs:label "phase enumeration"@en .
+
+xmlevents:EventB-owl-propagate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlevents:PropagateKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlevents#PropagateKeyword; class: Classification; claim: enumeration. propagateStop and propagateContinue, and no other."@en ;
+    rdfs:label "propagate enumeration"@en .
+
+xmlevents:EventB-owl-default-action a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlevents:DefaultActionKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlevents#DefaultActionKeyword; class: Classification; claim: enumeration. defaultActionCancel and defaultActionPerform, and no other."@en ;
+    rdfs:label "default-action enumeration"@en .
+
+xmlevents:EventB-owl-registration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlevents:ListenerRegistration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerRegistration; class: Classification; claim: cardinality. One event type name, one phase keyword, one propagate keyword, one default-action keyword, one observer, and one handler. At most one target. The element that spells the registration is disjoint from it."@en ;
+    rdfs:label "registration cardinalities"@en .
+
+xmlevents:EventB-defaulting a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlevents:ListenerRegistration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlevents#ListenerRegistration; class: Classification; claim: cardinality. An omitted observer or handler is filled before the registration is read. The missing token is not a phase. The cardinalities above are the values after that table."@en ;
+    rdfs:label "defaulting"@en .
+
+xmlevents:EventB-basic-profile a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The basic profile permits, and does not require, a processor to ignore an external handler or a binding that follows the observer end tag. The edition does not choose one after-state."@en ;
+    rdfs:label "basic profile"@en .

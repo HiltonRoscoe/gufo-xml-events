@@ -1,0 +1,86 @@
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation record for XML Events, 14 October 2003.
+# This module does not import the spine, DOM, XML, Namespaces, or a schema ontology.
+# It declares no domain class. Latest-version links in the bibliography are not
+# the cited editions. The strings below are the dated entries.
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XML Events citation record"@en ;
+    rdfs:comment """
+        Edition strings for the references of XML Events, 14 October 2003.
+        DOM, XML, and Namespaces each have a modeled ontology of a later edition.
+        The strings differ, so those ontologies are not imported.
+        Schema datatypes, RFC 2119, and the host-language references are citations.
+        This module declares no class.
+    """@en .
+
+xmlevents:citedDom2Events a markup:ReferencedPublication ;
+    rdfs:label "DOM Level 2 Events as cited by XML Events"@en ;
+    cit:citedEdition "Document Object Model (DOM) Level 2 Events Specification, 13 November 2000" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/dom#> ;
+    rdfs:comment "The listener element supports a subset of the DOM EventListener interface. The modeled DOM ontology is the review draft of 15 June 2020. The strings differ. The registration aligns with dom:EventListener and activation aligns with dom:EventDispatch. Neither is a subclass."@en .
+
+<https://hiltonroscoe.com/ns/gufo/dom#> cit:modeledEdition "DOM Standard Review Draft published 15 June 2020" .
+
+xmlevents:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 as cited by XML Events"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Second Edition), 6 October 2000" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The event attribute value is described as an XML Name. The modeled edition is the Fifth Edition of 26 November 2008. The strings differ. The document, the element, and the attribute align with the XML classes. None is a subclass."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xmlevents:citedNamespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML as cited by XML Events"@en ;
+    cit:citedEdition "Namespaces in XML, 14 January 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The namespace name and the global attributes use Namespaces in XML. The modeled edition is the Third Edition of 8 December 2009. The strings differ. The namespace, the binding element, and the listener attribute align with the Namespaces classes. None is a subclass."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xmlevents:citedSchema a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2 as cited by XML Events"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes, 2 May 2001" ;
+    rdfs:comment "Appendix B types attributes with NMTOKEN, ID, IDREF, and anyURI from this edition. No ontology of 2 May 2001 is cited as modeledBy. Those datatypes are not declared in the XML Events namespace. The event type name is an xsd:string."@en .
+
+xmlevents:citedRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    rdfs:comment "Section 2 adopts the requirement keywords by this citation. The sentence adds no listener class."@en .
+
+xmlevents:citedHtml4 a markup:ReferencedPublication ;
+    rdfs:label "HTML 4.01 as cited by XML Events"@en ;
+    cit:citedEdition "HTML 4.01 Specification, 24 December 1999" ;
+    rdfs:comment "HTML is named as a host that encodes events in attribute names. No HTML class is declared."@en .
+
+xmlevents:citedSmil20 a markup:ReferencedPublication ;
+    rdfs:label "SMIL 2.0 as cited by XML Events"@en ;
+    cit:citedEdition "Synchronized Multimedia Integration Language (SMIL) 2.0, 7 August 2001" ;
+    rdfs:comment "SMIL EventTiming is named as a similar binding syntax. No SMIL class is declared."@en .
+
+xmlevents:citedSvg a markup:ReferencedPublication ;
+    rdfs:label "SVG 1.0 as cited by XML Events"@en ;
+    cit:citedEdition "Scalable Vector Graphics (SVG) 1.0 Specification, 4 September 2001" ;
+    rdfs:comment "SVG is named as a host that encodes events in attribute names. No SVG class is declared."@en .
+
+xmlevents:citedXhtml a markup:ReferencedPublication ;
+    rdfs:label "XHTML 1.0 Second Edition as cited by XML Events"@en ;
+    cit:citedEdition "XHTML 1.0: The Extensible HyperText Markup Language (Second Edition), 26 January 2000, revised 1 August 2002" ;
+    rdfs:comment "XHTML is named as a host language. No XHTML class is declared."@en .
+
+xmlevents:citedXhtmlMod a markup:ReferencedPublication ;
+    rdfs:label "Modularization of XHTML as cited by XML Events"@en ;
+    cit:citedEdition "Modularization of XHTML, 10 April 2001" ;
+    rdfs:comment "The DTD implementation conforms to this modularization. The DTD is a grammar of the listener element, not a second language."@en .
+
+xmlevents:citedXhtmlSchemaMod a markup:ReferencedPublication ;
+    rdfs:label "Modularization of XHTML in XML Schema as cited by XML Events"@en ;
+    cit:citedEdition "Modularization of XHTML in XML Schema, 3 October 2003, work in progress" ;
+    rdfs:comment "The schema implementation conforms to this working draft. The draft is not axiomatized. The schema is a grammar of the same module."@en .

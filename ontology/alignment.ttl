@@ -1,0 +1,51 @@
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 alignment. This module imports the spine only.
+# It does not import DOM, XML, or Namespaces.
+# markup:alignsWith is declared in gufo-markup. It is not declared again here.
+# A triple here is not rdfs:subClassOf.
+#
+# xmlevents:EventsDocument. This owner axiom is false: an XML 1.0 document
+# has exactly one document element and is well-formed XML.
+# xmlevents:ListenerElement. This owner axiom is false: an XML element has
+# exactly one element type, and a namespace-well-formed element is that
+# element under the 2009 Namespaces edition.
+# xmlevents:ListenerAttribute. This owner axiom is false: an XML attribute
+# is not a mode, and an ordinary attribute is an attribute of the 2009 edition.
+# xmlevents:XmlEventsNamespace. This owner axiom is false: the modeled
+# namespace class is the 2009 edition, and the cited edition is 14 January 1999.
+# xmlevents:ListenerRegistration. This owner axiom is false: a DOM
+# EventListener is an interface object, and the registration is a relator.
+# xmlevents:ListenerActivation. This owner axiom is false: DOM event dispatch
+# routes an event object, and activation is the listener firing when the
+# phase matches. The modeled DOM edition is the review draft of 15 June 2020,
+# not DOM Level 2 Events of 13 November 2000.
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlevents#> ;
+    dc:title "XML Events alignment"@en ;
+    rdfs:comment "Same idea, cited edition is not the modeled edition. Not an import and not a subclass."@en .
+
+xmlevents:EventsDocument markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Document> .
+
+xmlevents:ListenerElement markup:alignsWith
+    <https://hiltonroscoe.com/ns/gufo/xml#Element> ,
+    <https://hiltonroscoe.com/ns/gufo/xmlns#NamespaceWellFormedElement> .
+
+xmlevents:HostCarrierElement markup:alignsWith
+    <https://hiltonroscoe.com/ns/gufo/xml#Element> ,
+    <https://hiltonroscoe.com/ns/gufo/xmlns#NamespaceWellFormedElement> .
+
+xmlevents:ListenerAttribute markup:alignsWith
+    <https://hiltonroscoe.com/ns/gufo/xml#Attribute> ,
+    <https://hiltonroscoe.com/ns/gufo/xmlns#OrdinaryAttribute> .
+
+xmlevents:XmlEventsNamespace markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmlns#XMLNamespace> .
+
+xmlevents:ListenerRegistration markup:alignsWith <https://hiltonroscoe.com/ns/gufo/dom#EventListener> .
+
+xmlevents:ListenerActivation markup:alignsWith <https://hiltonroscoe.com/ns/gufo/dom#EventDispatch> .

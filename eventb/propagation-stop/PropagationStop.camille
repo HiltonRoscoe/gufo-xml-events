@@ -1,0 +1,37 @@
+machine PropagationStop /* After the listeners at the current node, propagate stop sets dispatch to stopped, and propagate continue leaves the phase unchanged. */
+
+sees XmlEventsPropagationStop
+
+variables
+  phase /* Current dispatch phase. */
+
+invariants
+  @typing_phase phase∈Dispatch
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ running
+  end
+
+  event stop /* Stop ends the path after the listeners at this node. */
+  any keyword
+  where
+  @grd_phase phase∈Dispatch
+  @grd_keyword keyword∈PropagateKeyword
+  @grd_stop keyword=propagateStop
+  then
+  @act_phase phase ≔ stopped
+  end
+
+  event proceed /* Continue leaves the dispatch phase as it is. */
+  any keyword
+  where
+  @grd_phase phase∈Dispatch
+  @grd_keyword keyword∈PropagateKeyword
+  @grd_continue keyword=propagateContinue
+  then
+  @act_keep phase ≔ phase
+  end
+
+end

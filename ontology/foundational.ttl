@@ -1,0 +1,70 @@
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML Events spine"@en ;
+    rdfs:comment """
+        Spine for XML Events, W3C Recommendation 14 October 2003,
+        https://www.w3.org/TR/2003/REC-xml-events-20031014/.
+        Pinned file: references/REC-xml-events-20031014.html.
+        The errata page https://www.w3.org/2003/10/REC-xml-events-20031014-errata
+        records two editorial corrections and no normative change.
+        There is no markup:amends individual.
+        This module imports gUFO and markup only. No domain class is declared here.
+        Domain classes are in ontology/events.ttl. The reference rows below are
+        copied from docs/clause-map.md and are fixed before those axioms.
+
+        DOM Level 2 Events, 13 November 2000. T2. gufo-dom models the DOM
+        Standard Review Draft published 15 June 2020. The strings differ.
+        This owner axiom is false of the listener registration: a DOM
+        EventListener is an interface object, and the registration is the
+        relator a binding element spells. This owner axiom is false of
+        listener activation: DOM event dispatch is the routing of an event
+        object, and activation is the listener firing when the phase matches.
+        Not a subclass. Not an import. ontology/alignment.ttl states
+        markup:alignsWith. Both edition strings are in ontology/citations.ttl.
+
+        XML 1.0 (Second Edition), 6 October 2000. T2. gufo-xml models
+        XML 1.0 Fifth Edition, 26 November 2008. The strings differ.
+        This owner axiom is false of the events document: an XML document
+        has exactly one document element and is well-formed XML.
+        This owner axiom is false of the listener element: an XML element
+        has exactly one element type. This owner axiom is false of a listener
+        attribute: an XML attribute is not a mode of a binding.
+        Not a subclass. Not an import. Alignment only.
+
+        Namespaces in XML, 14 January 1999. T2. gufo-xmlns models
+        Namespaces in XML 1.0 Third Edition, 8 December 2009. The strings differ.
+        This owner axiom is false of the XML Events namespace: a namespace
+        in that ontology is a namespace of the 2009 edition. This owner axiom
+        is false of a binding element: a namespace-well-formed element is an
+        XML element of that edition. Not a subclass. Not an import.
+
+        XML Schema Part 2: Datatypes, 2 May 2001. T4. No ontology of that
+        edition is imported. NMTOKEN, ID, IDREF, and anyURI are not declared
+        in this namespace. The event type name is an xsd:string on the registration.
+
+        RFC 2119, March 1997. T4. Citation. The keyword sentence adds no class.
+
+        HTML 4.01, 24 December 1999. SMIL 2.0, 7 August 2001. SVG 1.0,
+        4 September 2001. XHTML 1.0 Second Edition, revised 1 August 2002.
+        Modularization of XHTML, 10 April 2001. Modularization of XHTML in
+        XML Schema, Working Draft 3 October 2003. T4. Named, not incorporated.
+        No class for those languages. The working draft is not axiomatized.
+
+        Grove, XDM, functions and operators, and serialization are not
+        incorporated. Those IRIs are not imported. No class of those owners
+        is declared here.
+    """@en .
+
+xmlevents:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

@@ -1,0 +1,73 @@
+machine PropagationStop_flag /* Superposition. stoppedFlag is true exactly when dispatch is stopped. */
+
+refines PropagationStop
+
+sees XmlEventsPropagationStop
+
+variables
+  phase /* Retained from PropagationStop. */
+  stoppedFlag /* The path has been stopped. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Dispatch
+  @typing_flag stoppedFlag∈BOOL
+  @glue phase=stopped⇔stoppedFlag=TRUE /* Gluing invariant. Stopped is exactly a stopped path. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ running
+  @init_flag stoppedFlag ≔ FALSE
+  end
+
+  event stop_capture /* Stop during the capturing phase. */
+  refines stop
+  any keyword
+  where
+  @grd_phase phase∈Dispatch
+  @grd_atCapture phase=capture
+  @grd_keyword keyword∈PropagateKeyword
+  @grd_stop keyword=propagateStop
+  then
+  @act_phase phase ≔ stopped
+  @act_flag stoppedFlag ≔ TRUE
+  end
+
+  event stop_target /* Stop at the target. */
+  refines stop
+  any keyword
+  where
+  @grd_phase phase∈Dispatch
+  @grd_atTarget phase=atTarget
+  @grd_keyword keyword∈PropagateKeyword
+  @grd_stop keyword=propagateStop
+  then
+  @act_phase phase ≔ stopped
+  @act_flag stoppedFlag ≔ TRUE
+  end
+
+  event stop_bubble /* Stop during bubbling. */
+  refines stop
+  any keyword
+  where
+  @grd_phase phase∈Dispatch
+  @grd_bubble phase=bubble
+  @grd_keyword keyword∈PropagateKeyword
+  @grd_stop keyword=propagateStop
+  then
+  @act_phase phase ≔ stopped
+  @act_flag stoppedFlag ≔ TRUE
+  end
+
+  event proceed_keep /* Continue does not assign a new dispatch phase. */
+  refines proceed
+  any keyword
+  where
+  @grd_phase phase∈Dispatch
+  @grd_keyword keyword∈PropagateKeyword
+  @grd_continue keyword=propagateContinue
+  then
+  @act_keep phase ≔ phase
+  end
+
+end

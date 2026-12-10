@@ -1,0 +1,28 @@
+machine ListenerActivation /* Abstract machine for xmlevents:ListenerActivation. A registration whose phase keyword matches the dispatch phase enables one activation, and the occurrence becomes activated. */
+
+sees XmlEventsListenerActivation
+
+variables
+  phase /* Current occurrence. idle or activated. */
+
+invariants
+  @typing_phase phase∈Occurrence
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event activate /* The listener fires when its phase keyword matches the dispatch phase. */
+  any listener listenerPhase dispatchNow
+  where
+  @grd_phase phase=idle
+  @grd_listener listener∈Listener
+  @grd_listenerPhase listenerPhase∈PhaseKeyword
+  @grd_dispatch dispatchNow∈Dispatch
+  then
+  @act_phase phase ≔ activated
+  end
+
+end

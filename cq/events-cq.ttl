@@ -1,0 +1,115 @@
+@prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlevents#events-cq> a owl:Ontology ;
+    dc:title "XML Events competency questions"@en ;
+    rdfs:comment "Positive entailments for the sample registration, and negatives that the element is not the registration and the activation is not the element. An expected count of 0 is not used."@en .
+
+xmlevents:cq-recommendation-defines-language a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        SELECT ?language WHERE {
+            xmlevents:recommendation a markup:Recommendation ;
+                markup:defines ?language .
+            ?language a markup:FormalLanguage .
+        }
+        """ .
+
+xmlevents:cq-element-spells-registration a cq:Question ;
+    cq:id "element-spells-registration" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#>
+        SELECT ?registration WHERE {
+            xmlevents:sampleElement a xmlevents:ListenerElement ;
+                xmlevents:spells ?registration .
+            ?registration a xmlevents:ListenerRegistration .
+        }
+        """ .
+
+xmlevents:cq-registration-mediates-two a cq:Question ;
+    cq:id "registration-mediates-two" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?party WHERE {
+            xmlevents:sampleRegistration a xmlevents:ListenerRegistration ;
+                gufo:mediates ?party .
+        }
+        """ .
+
+xmlevents:cq-activation-is-event a cq:Question ;
+    cq:id "activation-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?activation WHERE {
+            ?activation a xmlevents:ListenerActivation , gufo:Event .
+            xmlevents:sampleElement gufo:participatedIn ?activation .
+        }
+        """ .
+
+xmlevents:cq-registration-not-element a cq:Question ;
+    cq:id "registration-not-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlevents:ListenerRegistration ;
+    cq:right xmlevents:ListenerElement .
+
+xmlevents:cq-activation-not-element a cq:Question ;
+    cq:id "activation-not-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlevents:ListenerActivation ;
+    cq:right xmlevents:ListenerElement .
+
+xmlevents:cq-activation-not-registration a cq:Question ;
+    cq:id "activation-not-registration" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlevents:ListenerActivation ;
+    cq:right xmlevents:ListenerRegistration .
+
+xmlevents:cq-listener-not-host a cq:Question ;
+    cq:id "listener-not-host" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlevents:ListenerElement ;
+    cq:right xmlevents:HostCarrierElement .
+
+xmlevents:cq-element-is-not-the-registration a cq:Question ;
+    cq:id "element-is-not-the-registration" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+        xmlevents:forbiddenBoth a xmlevents:ListenerElement , xmlevents:ListenerRegistration .
+        """ .
+
+xmlevents:cq-activation-is-not-a-subclass-of-the-element a cq:Question ;
+    cq:id "activation-is-not-a-subclass-of-the-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlevents: <https://hiltonroscoe.com/ns/gufo/xmlevents#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        xmlevents:ListenerActivation rdfs:subClassOf xmlevents:ListenerElement .
+        """ .

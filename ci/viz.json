@@ -1,0 +1,9 @@
+{
+  "title": "XML Events",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "events": "events.ttl",
+    "alignment": "alignment.ttl",
+    "citations": "citations.ttl"
+  }
+}

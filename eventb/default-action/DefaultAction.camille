@@ -1,0 +1,28 @@
+machine DefaultAction /* When the event is cancelable, the default-action keyword is applied. When it is not cancelable, this event does not fire, so the keyword is ignored. */
+
+sees XmlEventsDefaultAction
+
+variables
+  phase /* idle or applied. */
+
+invariants
+  @typing_phase phase∈Pending
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event apply /* The keyword selects cancel or perform, and the step finishes. */
+  any keyword cancelable
+  where
+  @grd_phase phase=idle
+  @grd_keyword keyword∈DefaultActionKeyword
+  @grd_cancelable cancelable∈BOOL
+  @grd_isCancelable cancelable=TRUE
+  then
+  @act_phase phase ≔ applied
+  end
+
+end

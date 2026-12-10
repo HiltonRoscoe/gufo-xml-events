@@ -1,0 +1,51 @@
+machine DefaultAction_flag /* Superposition. appliedFlag is true exactly when the default-action step has finished. */
+
+refines DefaultAction
+
+sees XmlEventsDefaultAction
+
+variables
+  phase /* Retained from DefaultAction. */
+  appliedFlag /* The default action has been applied. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Pending
+  @typing_flag appliedFlag∈BOOL
+  @glue phase=applied⇔appliedFlag=TRUE /* Gluing invariant. Applied is exactly a finished default-action step. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag appliedFlag ≔ FALSE
+  end
+
+  event apply_cancel /* Cancel cancels the default action when the event is cancelable. */
+  refines apply
+  any keyword cancelable
+  where
+  @grd_phase phase=idle
+  @grd_keyword keyword∈DefaultActionKeyword
+  @grd_cancel keyword=defaultActionCancel
+  @grd_cancelable cancelable∈BOOL
+  @grd_isCancelable cancelable=TRUE
+  then
+  @act_phase phase ≔ applied
+  @act_flag appliedFlag ≔ TRUE
+  end
+
+  event apply_perform /* Perform performs the default action when the event is cancelable. */
+  refines apply
+  any keyword cancelable
+  where
+  @grd_phase phase=idle
+  @grd_keyword keyword∈DefaultActionKeyword
+  @grd_perform keyword=defaultActionPerform
+  @grd_cancelable cancelable∈BOOL
+  @grd_isCancelable cancelable=TRUE
+  then
+  @act_phase phase ≔ applied
+  @act_flag appliedFlag ≔ TRUE
+  end
+
+end
